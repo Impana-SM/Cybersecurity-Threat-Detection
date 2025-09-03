@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cybersecurity Threat Detector</title>
+    <style>
+        body { font-family: Arial; padding: 30px; background: #f0f0f0; }
+        h1 { color: #333; }
+        form { background: white; padding: 20px; border-radius: 10px; max-width: 400px; }
+        input, button { padding: 10px; width: 100%; margin: 10px 0; }
+        .result { font-size: 18px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Cybersecurity Threat Detector</h1>
+    <form id="threatForm">
+        <input type="number" name="packet_size" placeholder="Packet Size" required>
+        <input type="number" name="failed_logins" placeholder="Failed Logins" required>
+        <input type="number" name="request_frequency" placeholder="Request Frequency" required>
+        <button type="submit">Check Threat</button>
+    </form>
+    <div class="result" id="result"></div>
+
+    <script>
+        const form = document.getElementById('threatForm');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                packet_size: parseInt(form.packet_size.value),
+                failed_logins: parseInt(form.failed_logins.value),
+                request_frequency: parseInt(form.request_frequency.value)
+            };
+
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            resultDiv.innerText = result.Threat_Detected
+                ? "🚨 Threat Detected!"
+                : "✅ No Threat Detected.";
+        });
+    </script>
+</body>
+</html>

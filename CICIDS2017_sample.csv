@@ -1,0 +1,6 @@
+packet_size,failed_logins,request_frequency,Attack_Label
+1500,0,200,0
+400,3,250,1
+800,1,180,0
+1000,0,300,1
+1200,2,100,0
